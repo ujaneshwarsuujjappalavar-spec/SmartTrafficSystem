@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Traffic System</title>
+
+<style>
+body{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    font-family:Arial;
+}
+
+h1{color:#38bdf8;}
+
+.card{
+    background:#1e293b;
+    display:inline-block;
+    padding:20px;
+    margin:10px;
+    width:180px;
+    border-radius:10px;
+}
+
+img{
+    border:2px solid #38bdf8;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🚦 Smart Traffic Management System</h1>
+
+<img src="/video" width="720">
+
+<br><br>
+
+<div class="card">Total <h3 id="total">0</h3></div>
+<div class="card">Cars <h3 id="cars">0</h3></div>
+<div class="card">Bikes <h3 id="bikes">0</h3></div>
+<div class="card">Trucks <h3 id="trucks">0</h3></div>
+<div class="card">Buses <h3 id="buses">0</h3></div>
+
+<div class="card">Signal <h3 id="signal">WAITING</h3></div>
+<div class="card">Density <h3 id="density">LOW</h3></div>
+<div class="card">Ambulance <h3 id="ambulance">NOT DETECTED</h3></div>
+
+<script>
+function updateData(){
+    fetch("/data")
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("total").innerText = data.total;
+        document.getElementById("cars").innerText = data.cars;
+        document.getElementById("bikes").innerText = data.bikes;
+        document.getElementById("trucks").innerText = data.trucks;
+        document.getElementById("buses").innerText = data.buses;
+        document.getElementById("signal").innerText = data.signal;
+        document.getElementById("density").innerText = data.density;
+        document.getElementById("ambulance").innerText = data.ambulance;
+    });
+}
+
+setInterval(updateData, 1000);
+updateData();
+</script>
+
+</body>
+</html>

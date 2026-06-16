@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Traffic System</title>
+
+<style>
+body{
+    background:#0f172a;
+    color:white;
+    font-family:Arial;
+    text-align:center;
+}
+
+.card{
+    background:#1e293b;
+    width:200px;
+    margin:10px;
+    padding:15px;
+    border-radius:10px;
+    display:inline-block;
+}
+
+h1{color:#38bdf8;}
+h2{color:#fbbf24;}
+
+img{
+    border-radius:10px;
+    border:2px solid #38bdf8;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🚦 Smart Traffic System</h1>
+
+<!-- CAMERA -->
+<img src="/video" width="700">
+
+<br><br>
+
+<!-- LIVE DATA -->
+<div class="card"><h2>Total</h2><h3 id="total">0</h3></div>
+<div class="card"><h2>Cars</h2><h3 id="cars">0</h3></div>
+<div class="card"><h2>Bikes</h2><h3 id="bikes">0</h3></div>
+<div class="card"><h2>Trucks</h2><h3 id="trucks">0</h3></div>
+<div class="card"><h2>Buses</h2><h3 id="buses">0</h3></div>
+
+<div class="card"><h2>Signal</h2><h3 id="signal">-</h3></div>
+<div class="card"><h2>Density</h2><h3 id="density">-</h3></div>
+
+<!-- CHART -->
+<h2>📊 Traffic Trend</h2>
+<canvas id="chart" width="600"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+async function loadData(){
+    const res = await fetch("/data");
+    const d = await res.json();
+
+    document.getElementById("total").innerText = d.total;
+    document.getElementById("cars").innerText = d.cars;
+    document.getElementById("bikes").innerText = d.bikes;
+    document.getElementById("trucks").innerText = d.trucks;
+    document.getElementById("buses").innerText = d.buses;
+    document.getElementById("signal").innerText = d.signal;
+    document.getElementById("density").innerText = d.density;
+}
+
+let chart;
+
+async function loadChart(){
+    const res = await fetch("/chart-data");
+    const d = await res.json();
+
+    const ctx = document.getElementById('chart').getContext('2d');
+
+    if(chart){
+        chart.destroy();
+    }
+
+    chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: d.time,
+            datasets: [{
+                label: 'Vehicles',
+                data: d.total,
+                borderColor: 'cyan',
+                fill: false
+            }]
+        }
+    });
+}
+
+setInterval(loadData, 1000);
+setInterval(loadChart, 3000);
+
+loadData();
+loadChart();
+
+</script>
+
+</body>
+</html>
